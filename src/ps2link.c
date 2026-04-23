@@ -12,7 +12,6 @@
  #include <netinet/in.h>
  #include <netinet/tcp.h>
 #else
- #include <windows.h>
  #define sleep(x) Sleep(x * 1000)
  #define pause() while (1) { Sleep(600000); }
 #endif
