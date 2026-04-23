@@ -12,7 +12,7 @@
    CFLAGS += -O2
   endif
 
-  ifneq "MINGW" "$(findstring MINGW,$(MSYSTEM))"
+  ifneq "mingw" "$(findstring mingw,$(MINGW_CHOST))"
    LIBS = -lpthread
   else
    LIBS = -lwsock32
@@ -22,7 +22,7 @@
    PREFIX = $(PS2DEV)
   endif
 
-  ifeq "MINGW" "$(findstring MINGW,$(MSYSTEM))"
+  ifeq "mingw" "$(findstring mingw,$(MINGW_CHOST))"
    all:
 	$(MAKE) -f Makefile.mingw32 all
 
